@@ -1,0 +1,268 @@
+.budget-tracker {
+  background: white;
+  border-radius: 8px;
+  padding: 2rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.budget-tracker.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+  color: #999;
+}
+
+.budget-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.budget-header h2 {
+  color: #667eea;
+  margin: 0;
+}
+
+.add-budget-btn {
+  padding: 0.75rem 1.5rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.add-budget-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.budget-form {
+  background: #f9fafb;
+  padding: 1.5rem;
+  border-radius: 8px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.budget-form .form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.budget-form label {
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.budget-form input,
+.budget-form select {
+  padding: 0.75rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 0.95rem;
+}
+
+.budget-form input:focus,
+.budget-form select:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.submit-btn {
+  padding: 0.75rem 1.5rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  align-self: flex-end;
+  transition: all 0.3s;
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.empty {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: #999;
+}
+
+.budget-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.budget-item {
+  background: #f9fafb;
+  padding: 1.5rem;
+  border-radius: 8px;
+  border-left: 4px solid #667eea;
+  position: relative;
+  transition: all 0.3s;
+}
+
+.budget-item:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.budget-item.over {
+  border-left-color: #ef4444;
+  background: #fef2f2;
+}
+
+.budget-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.budget-header-item {
+  flex: 1;
+}
+
+.budget-header-item h4 {
+  margin: 0 0 0.25rem 0;
+  color: #333;
+}
+
+.budget-month {
+  font-size: 0.85rem;
+  color: #999;
+}
+
+.budget-amount {
+  text-align: right;
+  font-weight: 600;
+}
+
+.spent {
+  font-size: 1.2rem;
+  color: #667eea;
+}
+
+.limit {
+  color: #999;
+}
+
+.divider {
+  color: #ddd;
+  margin: 0 0.5rem;
+}
+
+.progress-section {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.progress-bar {
+  flex: 1;
+  height: 8px;
+  background: #ddd;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+  transition: width 0.3s;
+}
+
+.progress-fill.over-budget {
+  background: linear-gradient(90deg, #ef4444 0%, #dc2626 100%);
+}
+
+.percentage {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #667eea;
+  min-width: 50px;
+  text-align: right;
+}
+
+.percentage.over {
+  color: #ef4444;
+}
+
+.budget-warning {
+  color: #ef4444;
+  font-size: 0.9rem;
+  margin-top: 0.75rem;
+  padding: 0.5rem;
+  background: #fee;
+  border-radius: 4px;
+}
+
+.delete-btn {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.2rem;
+  padding: 0.25rem 0.5rem;
+  transition: background-color 0.2s;
+}
+
+.delete-btn:hover {
+  background-color: rgba(ef, 68, 68, 0.1);
+}
+
+.error-message {
+  padding: 1rem;
+  background-color: #fee;
+  color: #c33;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+}
+
+.success-message {
+  padding: 1rem;
+  background-color: #efe;
+  color: #3c3;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 768px) {
+  .budget-form {
+    grid-template-columns: 1fr;
+  }
+
+  .submit-btn {
+    align-self: stretch;
+  }
+
+  .budget-info {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .budget-amount {
+    text-align: left;
+  }
+
+  .delete-btn {
+    position: static;
+    margin-top: 1rem;
+    width: 100%;
+  }
+}
