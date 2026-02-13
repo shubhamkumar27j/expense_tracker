@@ -74,9 +74,10 @@ function initialize() {
       { name: 'Education', type: 'expense' },
       { name: 'Emergency Fund', type: 'savings' },
       { name: 'Vacation Fund', type: 'savings' },
-      { name: 'Retirement', type: 'investment' },
-      { name: 'Stocks', type: 'investment' },
-      { name: 'Crypto', type: 'investment' }
+      { name: 'NPS', type: 'investment' },
+      { name: 'EPF', type: 'investment' },
+      { name: 'Mutual Fund', type: 'investment' },
+      { name: 'AMD Stock', type: 'investment' }
     ];
 
     categories.forEach((cat) => {

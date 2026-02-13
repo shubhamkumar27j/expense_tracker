@@ -106,7 +106,7 @@ CREATE TABLE categories (
 - **Income:** Salary, Bonus, Freelance
 - **Expense:** Food & Dining, Transportation, Utilities, Entertainment, Shopping, Healthcare, Education
 - **Savings:** Emergency Fund, Vacation Fund
-- **Investment:** Retirement, Stocks, Crypto
+- **Investment:** NPS, EPF, Mutual Fund, AMD Stock
 
 #### 2. `transactions`
 Stores all financial transactions.
