@@ -97,7 +97,7 @@ Stores transaction categories with types.
 CREATE TABLE categories (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   name TEXT NOT NULL UNIQUE,
-  type TEXT NOT NULL CHECK(type IN ('income', 'expense', 'savings', 'investment')),
+  type TEXT NOT NULL CHECK(type IN ('income', 'expense', 'savings', 'investment', 'transfer')),
   created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 )
 ```
@@ -107,6 +107,7 @@ CREATE TABLE categories (
 - **Expense:** Food & Dining, Transportation, Utilities, Entertainment, Shopping, Healthcare, Education
 - **Savings:** Emergency Fund, Vacation Fund
 - **Investment:** NPS, EPF, Mutual Fund, AMD Stock
+- **Transfer:** To NPS, To EPF, To Mutual Fund, To Savings Account, To Investment Account
 
 #### 2. `transactions`
 Stores all financial transactions.
@@ -114,7 +115,7 @@ Stores all financial transactions.
 ```sql
 CREATE TABLE transactions (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
-  type TEXT NOT NULL CHECK(type IN ('income', 'expense', 'savings', 'investment')),
+  type TEXT NOT NULL CHECK(type IN ('income', 'expense', 'savings', 'investment', 'transfer')),
   amount REAL NOT NULL,
   category_id INTEGER NOT NULL,
   date DATE NOT NULL,
@@ -164,7 +165,7 @@ CREATE TABLE budgets (
 #### Categories
 - **GET** `/categories` - List all categories
   
-- **GET** `/categories/type/:type` - Get categories by type (income/expense/savings/investment)
+- **GET** `/categories/type/:type` - Get categories by type (income/expense/savings/investment/transfer)
   
 - **POST** `/categories` - Create custom category
   - Body: `{ name, type }`
@@ -207,9 +208,9 @@ CREATE TABLE budgets (
 
 ### Dashboard.jsx
 **Features:**
-- Summary cards showing Income, Expenses, Savings, Investment, Net Worth
+- Summary cards showing Income, Expenses, Savings, Investment, Transfer, Net Worth
 - Period selection (Month, Quarter, Year)
-- Bar chart: Income vs Expenses comparison
+- Bar chart: Income vs Expenses vs Savings vs Investment vs Transfer
 - Pie charts: Expense and Income category breakdowns
 - Real-time calculations of net worth
 
@@ -219,7 +220,7 @@ CREATE TABLE budgets (
 
 ### TransactionForm.jsx
 **Features:**
-- Type selector (Income, Expense, Savings, Investment)
+- Type selector (Income, Expense, Savings, Investment, Transfer)
 - Dynamic category dropdown filtered by type
 - Amount input (decimal support)
 - Date picker (defaults to today)
@@ -279,6 +280,7 @@ CREATE TABLE budgets (
   - Expense: #ef4444 (red)
   - Savings: #f59e0b (amber)
   - Investment: #3b82f6 (blue)
+  - Transfer: #8b5cf6 (purple)
   - Primary: #667eea (purple)
 
 ### Form Validation
@@ -320,14 +322,14 @@ Open browser: **http://localhost:3000**
 
 ### Dashboard
 - [x] Net worth calculation
-- [x] Summary cards (Income, Expenses, Savings, Investment)
-- [x] Income vs Expense bar chart
+- [x] Summary cards (Income, Expenses, Savings, Investment, Transfer)
+- [x] Income vs Expense vs Savings vs Investment vs Transfer bar chart
 - [x] Expense breakdown pie chart
 - [x] Income breakdown pie chart
 - [x] Period selection (Month, Quarter, Year)
 
 ### Transaction Management
-- [x] Add transactions (income, expense, savings, investment)
+- [x] Add transactions (income, expense, savings, investment, transfer)
 - [x] View all transactions in table format
 - [x] Filter by date range
 - [x] Filter by transaction type
@@ -385,6 +387,13 @@ Open browser: **http://localhost:3000**
 3. Returns: `{ totals: { income: 5000, expense: 1200, savings: 500, investment: 300 }, ... }`
 4. Frontend calculates: `netWorth = income - expense + savings + investment = 4600`
 5. Displays in summary card with green color (positive)
+
+### Recording Salary to Investment Transfer
+1. User receives salary: `POST /api/transactions` → Transaction(type=income, amount=5000, category='Salary', date='2026-02-13')
+2. User transfers to NPS: `POST /api/transactions` → Transaction(type=transfer, amount=2000, category='To NPS', date='2026-02-13')
+3. Dashboard totals: { income: 5000, transfer: 2000 }
+4. Available liquid cash = income - transfer = 5000 - 2000 = 3000
+5. Chart displays Transfer as separate bar showing financial movements
 
 ---
 

@@ -1,11 +1,11 @@
 # Expense Tracker
 
-A full-stack web application for tracking income, expenses, savings, and investments with visual dashboards and budget management.
+A full-stack web application for tracking income, expenses, savings, investments, and transfers with visual dashboards and budget management.
 
 ## Features
 
 - 📊 **Dashboard** - View net worth, income vs expenses, category breakdown with charts
-- 💳 **Transaction Management** - Add, view, delete income, expense, savings, and investment transactions
+- 💳 **Transaction Management** - Add, view, delete income, expense, savings, investment, and transfer transactions
 - 📈 **Budget Tracking** - Set and monitor spending budgets by category with progress bars
 - 📅 **Date Filtering** - Filter transactions by date range and type
 - 📱 **Responsive Design** - Works on desktop and mobile devices
@@ -103,9 +103,17 @@ The frontend is configured to proxy API calls to `http://localhost:5000/api`.
 - Vacation Fund
 
 ### Investments
-- Retirement
-- Stocks
-- Crypto
+- NPS
+- EPF
+- Mutual Fund
+- AMD Stock
+
+### Transfer
+- To NPS
+- To EPF
+- To Mutual Fund
+- To Savings Account
+- To Investment Account
 
 ## API Endpoints
 

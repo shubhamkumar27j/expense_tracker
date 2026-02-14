@@ -28,7 +28,7 @@ function initialize() {
       CREATE TABLE IF NOT EXISTS categories (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         name TEXT NOT NULL UNIQUE,
-        type TEXT NOT NULL CHECK(type IN ('income', 'expense', 'savings', 'investment')),
+        type TEXT NOT NULL CHECK(type IN ('income', 'expense', 'savings', 'investment', 'transfer')),
         created_at DATETIME DEFAULT CURRENT_TIMESTAMP
       )
     `);
@@ -37,7 +37,7 @@ function initialize() {
     database.run(`
       CREATE TABLE IF NOT EXISTS transactions (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
-        type TEXT NOT NULL CHECK(type IN ('income', 'expense', 'savings', 'investment')),
+        type TEXT NOT NULL CHECK(type IN ('income', 'expense', 'savings', 'investment', 'transfer')),
         amount REAL NOT NULL,
         category_id INTEGER NOT NULL,
         date DATE NOT NULL,
@@ -77,7 +77,12 @@ function initialize() {
       { name: 'NPS', type: 'investment' },
       { name: 'EPF', type: 'investment' },
       { name: 'Mutual Fund', type: 'investment' },
-      { name: 'AMD Stock', type: 'investment' }
+      { name: 'AMD Stock', type: 'investment' },
+      { name: 'To NPS', type: 'transfer' },
+      { name: 'To EPF', type: 'transfer' },
+      { name: 'To Mutual Fund', type: 'transfer' },
+      { name: 'To Savings Account', type: 'transfer' },
+      { name: 'To Investment Account', type: 'transfer' }
     ];
 
     categories.forEach((cat) => {

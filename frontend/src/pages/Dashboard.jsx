@@ -79,6 +79,7 @@ function Dashboard({ refreshTrigger }) {
     { label: 'Expenses', value: totals.expense || 0, color: '#ef4444' },
     { label: 'Savings', value: totals.savings || 0, color: '#f59e0b' },
     { label: 'Investment', value: totals.investment || 0, color: '#3b82f6' },
+    { label: 'Transfer', value: totals.transfer || 0, color: '#8b5cf6' },
   ]
 
   return (
@@ -134,7 +135,8 @@ function Dashboard({ refreshTrigger }) {
                 Income: totals.income || 0,
                 Expenses: totals.expense || 0,
                 Savings: totals.savings || 0,
-                Investment: totals.investment || 0
+                Investment: totals.investment || 0,
+                Transfer: totals.transfer || 0
               }
             ]}>
               <CartesianGrid strokeDasharray="3 3" />
@@ -146,6 +148,7 @@ function Dashboard({ refreshTrigger }) {
               <Bar dataKey="Expenses" fill="#ef4444" />
               <Bar dataKey="Savings" fill="#f59e0b" />
               <Bar dataKey="Investment" fill="#3b82f6" />
+              <Bar dataKey="Transfer" fill="#8b5cf6" />
             </BarChart>
           </ResponsiveContainer>
         </div>

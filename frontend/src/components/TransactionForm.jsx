@@ -105,6 +105,7 @@ function TransactionForm({ onTransactionAdded }) {
             <option value="expense">Expense</option>
             <option value="savings">Savings</option>
             <option value="investment">Investment</option>
+            <option value="transfer">Transfer</option>
           </select>
         </div>
 

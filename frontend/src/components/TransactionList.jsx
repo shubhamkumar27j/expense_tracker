@@ -64,6 +64,7 @@ function TransactionList({ refreshTrigger, onTransactionDeleted }) {
       case 'expense': return '#ef4444'
       case 'savings': return '#f59e0b'
       case 'investment': return '#3b82f6'
+      case 'transfer': return '#8b5cf6'
       default: return '#6b7280'
     }
   }
@@ -100,6 +101,7 @@ function TransactionList({ refreshTrigger, onTransactionDeleted }) {
           <option value="expense">Expense</option>
           <option value="savings">Savings</option>
           <option value="investment">Investment</option>
+          <option value="transfer">Transfer</option>
         </select>
       </div>
 
